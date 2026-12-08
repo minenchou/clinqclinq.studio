@@ -199,7 +199,20 @@
       document.addEventListener('mousedown', function (e) { if (!e.target.closest('.tl, .nav-home')) release(); });
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
-      compute();
+
+      // Arriving from another page via ../#about or ../#contact: pin the target right away,
+      // so the nav doesn't paint Lobby first and then get pushed to Contact by the bottom-of-page rule.
+      var hashIdx = ids.indexOf(decodeURIComponent(location.hash.slice(1)));
+      if (hashIdx >= 0) {
+        pinned = hashIdx;
+        document.documentElement.classList.add('nav-instant');
+        setActive(pinned);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          document.documentElement.classList.remove('nav-instant');
+        }); });
+      } else {
+        compute();
+      }
 
       document.querySelectorAll('.tl a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
