@@ -189,7 +189,7 @@ sub,sup{line-height:0}
 <div class="row"><span>Arrows</span><div class="seg sm" id="vecSeg"><button data-v="B" class="on">B field</button><button data-v="A">Accel.</button><button data-v="none">None</button></div></div>
 <div class="row"><span>Atoms</span><div class="seg sm" id="styleSeg"><button data-v="flat" class="on">Flat</button><button data-v="glow">Glow</button><button data-v="streak">Streak</button></div></div>
 <div class="row"><span>Palette</span><div class="pal" id="palSeg"><button data-v="spectral" class="on" title="Spectral" aria-label="Spectral palette"></button><button data-v="aurora" title="Aurora" aria-label="Aurora palette"></button><button data-v="ember" title="Ember" aria-label="Ember palette"></button><button data-v="amber" title="Amber fluorescence" aria-label="Amber palette"></button></div></div>
-<div class="row"><span>Speed scale</span><span><div class="seg sm" id="speedSeg"><button data-v=".3">.3</button><button data-v="1" class="on">1</button><button data-v="3">3</button><button data-v="10">10</button></div></span></div>
+<div class="row"><span>Speed scale</span><span><div class="seg sm" id="speedSeg"><button data-v=".3">.3</button><button data-v="3" class="on">1</button><button data-v="3">3</button><button data-v="10">10</button></div></span></div>
 <div class="togs"><label class="tog"><input id="showField" type="checkbox" checked><span>Slice</span></label><label class="tog"><input id="showAxes" type="checkbox" checked><span>Axes</span></label><label class="tog"><input id="showCoils" type="checkbox"><span>Coils</span></label></div>
 </section>
 <section class="s-keys"><h2 class="kb-only">Shortcuts</h2>
@@ -272,7 +272,7 @@ const SERIF='"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Song
 const TAU=Math.PI*2,DT=5e-6,dopplerLimit=C.h*C.G/(2*C.kB),HOME={cloud:.009,incoming:.013},AX=['#4b7ca5','#4a9391','#8471aa'];
 const IC={pause:'<svg viewBox="0 0 12 12"><rect x="2.5" y="2" width="2.4" height="8" rx=".5"/><rect x="7.1" y="2" width="2.4" height="8" rx=".5"/></svg>',play:'<svg viewBox="0 0 12 12"><path d="M3 1.8l7.2 4.2L3 10.2z"/></svg>'};
 const MQ=matchMedia('(max-width:780px)');
-const S={mode:'cloud',plane:'xz',span:5,vectors:'B',pace:.0005,speedMax:1,auto:true,view:'persp',atomStyle:'flat',palette:'spectral'};
+const S={mode:'cloud',plane:'xz',span:5,vectors:'B',pace:.0005,speedMax:3,auto:true,view:'persp',atomStyle:'flat',palette:'spectral'};
 const cam={yaw:.65,pitch:.42,scale:.009,ty:.65,tp:.42,ts:.009};
 let lastStats={n:0,T:0,rms:0},atoms=[],random=rng(),t=0,paused=false,selected=-1,trail=[],history=[],last=0,sample=0,projected=[],budget=0,fieldCache=null,lastKind=null,probeUV=[0,0],sliceBounds=null;
 const dist=$('dist'),dc=dist.getContext('2d'),scene=$('scene'),ctx=scene.getContext('2d'),plot=$('plot'),pc=plot.getContext('2d'),slice=$('sliceCanvas'),sc=slice.getContext('2d');
