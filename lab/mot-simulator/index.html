@@ -5,7 +5,7 @@
 <meta property="og:image" content="https://clinqclinq.studio/lab/mot-simulator/thumb.webp">
 
 <style>
-:root{--cqbar:40px;color-scheme:dark;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;--bg:#0a0e14;--panel:#0e131b;--raise:#141b26;--line:#1d2632;--line2:#2b3746;--text:#e4e9f1;--muted:#98a5b8;--dim:#66748a;--acc:#9de8dc;--accbg:rgba(157,232,220,.1);--gold:#ffd283;--hh:52px;font-family:var(--serif);background:var(--bg);color:var(--text)}
+:root{--cqbar:40px;color-scheme:dark;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;--bg:#0a0e14;--panel:#0e131b;--raise:#141b26;--line:#1d2632;--line2:#2b3746;--text:#e4e9f1;--muted:#98a5b8;--dim:#66748a;--acc:#9de8dc;--accbg:rgba(157,232,220,.1);--gold:#ffd283;--hh:52px;--rad:20px;font-family:var(--serif);background:var(--bg);color:var(--text)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit}
@@ -31,7 +31,8 @@ a{color:var(--acc)}
 .btn svg{width:12px;height:12px;fill:currentColor}
 #focus{gap:0}
 .btn.on{color:var(--gold);border-color:rgba(255,210,131,.4)}
-.ghost{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:5px 4px;white-space:nowrap}
+.ghost{border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:5px 4px;white-space:nowrap}
+.dlg header .ghost{padding:4px 12px;margin-right:-12px}
 .ghost:hover{color:var(--text)}
 .app{display:grid;grid-template-columns:268px minmax(0,1fr) 336px;grid-template-areas:"left center right";height:calc(100dvh - var(--hh) - var(--cqbar))}
 .panel{overflow-y:auto;background:var(--panel);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
@@ -119,7 +120,7 @@ select{width:100%;-webkit-appearance:none;appearance:none;background:var(--raise
 .probe dt{color:var(--dim);white-space:nowrap}
 .probe dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 .probe dd.hl,.probe dt.hl{color:var(--acc)}
-dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text)}
+dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line2);border-radius:var(--rad);background:var(--panel);color:var(--text)}
 dialog::backdrop{background:rgba(3,5,9,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .dlg{padding:22px 30px 28px}
 .dlg header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -142,7 +143,7 @@ sub,sup{line-height:0}
 .hm{gap:22px}.m span{font-size:11.5px}.m strong{font-size:23px}.m strong small{font-size:12px}.m em{font-size:12px}.sec{position:absolute;top:52px;right:14px;margin:0;font-size:11.5px;line-height:1.5;text-align:right}.sec span{display:block}.sec b{display:none}.clock{font-size:12px;min-width:4.6em}.m-r{right:22px;bottom:52px}#plot{flex:none;height:78px}.right{grid-template-columns:1fr;gap:0;padding:4px 16px 28px}.hud{top:52px;left:14px}.stip{display:none}.speedkey{left:14px;width:190px}.eqm math{font-size:15px}.eqn{font-size:12.5px;min-width:3em}.dlg{padding:18px 18px 22px}}
 .drawer{display:none}
 @media(max-width:780px){body{padding-bottom:64px}
-.drawer{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:50;height:var(--dh,64px);background:var(--panel);border-top:1px solid var(--line2);border-radius:14px 14px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.5)}
+.drawer{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:50;height:var(--dh,64px);background:var(--panel);border-top:1px solid var(--line2);border-radius:var(--rad) var(--rad) 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.5)}
 .drawer.ready:not(.drag){transition:height .3s cubic-bezier(.2,.8,.2,1)}
 .dh{flex:none;width:100%;height:24px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .drawer.drag .dh{cursor:grabbing}
